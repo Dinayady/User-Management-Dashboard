@@ -1,13 +1,28 @@
-export const FilterInput = ({ type, value, onChange }) => {
-    const handleTextChange = (e) => {
+import { ChangeEvent, FC } from "react";
+
+import { FilterType } from "../../../../../../types/filter/filter.types";
+
+type FilterInputProps = {
+    type?: FilterType;
+    value?: string | number;
+    onChange: (value: string | number) => void;
+};
+
+export const FilterInput: FC<FilterInputProps> = ({
+    type,
+    value,
+    onChange
+}) => {
+
+    const handleTextChange = (e: ChangeEvent<HTMLInputElement>) => {
         onChange(e.target.value);
     };
 
-    const handleSelectChange = (e) => {
+    const handleSelectChange = (e: ChangeEvent<HTMLSelectElement>) => {
         onChange(e.target.value);
     };
 
-    const handleNumberChange = (e) => {
+    const handleNumberChange = (e: ChangeEvent<HTMLInputElement>) => {
         const val = e.target.value;
         onChange(val === '' ? '' : Number(val));
     };
