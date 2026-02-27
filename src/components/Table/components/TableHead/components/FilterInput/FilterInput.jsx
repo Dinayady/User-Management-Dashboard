@@ -1,0 +1,54 @@
+export const FilterInput = ({ type, value, onChange }) => {
+    const handleTextChange = (e) => {
+        onChange(e.target.value);
+    };
+
+    const handleSelectChange = (e) => {
+        onChange(e.target.value);
+    };
+
+    const handleNumberChange = (e) => {
+        const val = e.target.value;
+        onChange(val === '' ? '' : Number(val));
+    };
+
+    switch (type) {
+        case 'select':
+            return (
+                <select
+                    value={value || ''}
+                    onChange={handleSelectChange}
+                >
+                    <option value="">all</option>
+                    <option value="male">male</option>
+                    <option value="female">female</option>
+                </select>
+            );
+
+        case 'number':
+            return (
+                <input
+                    type="number"
+                    placeholder="Введите число..."
+                    value={value || ''}
+                    onChange={handleNumberChange}
+                    min={0}
+                />
+            );
+
+        case 'phone':
+        case 'email':
+        case 'text':
+            return (
+                <input
+                    type="text"
+                    placeholder="Поиск..."
+                    value={value || ''}
+                    onChange={handleTextChange}
+                />
+            );
+
+        default:
+            return null;
+    }
+};

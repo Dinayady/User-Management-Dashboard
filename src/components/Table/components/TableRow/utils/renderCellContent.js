@@ -12,7 +12,7 @@ export const renderCellContent = (user, column) => {
             return <a href={`tel:${cleanPhone}`}>{value}</a>;
 
         case 'age':
-            return `${value} лет`;
+            return `${value} y.o.`;
 
         default:
             return value;
