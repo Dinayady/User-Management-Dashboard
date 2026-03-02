@@ -42,23 +42,10 @@ export const TableHead: FC<TableHeadProps> = ({
             <tr>
                 {columns.map((col, index) => (
                     <th
-                        key={col.key}
-                        style={{
-                            position: 'relative',
-                            overflow: 'hidden',
-                            paddingRight: '8px'
-                        }}
-                    >
+                        key={col.key}>
                         <div
-                            style={{
-                                cursor: col.sortable ? 'pointer' : 'default',
-                                display: 'flex',
-                                alignItems: 'center',
-                                gap: '4px',
-                            }}
-                            onClick={() =>
-                                col.sortable && onSort(col.key)
-                            }
+                            className={col.sortable ? "table-sortable" : undefined}
+                            onClick={() => col.sortable && onSort(col.key)}
                         >
                             <span>{col.title}</span>
 
@@ -81,16 +68,7 @@ export const TableHead: FC<TableHeadProps> = ({
 
                         <div
                             onMouseDown={(e) => onResize(index, e)}
-                            style={{
-                                position: 'absolute',
-                                right: 0,
-                                top: 0,
-                                height: '100%',
-                                width: '6px',
-                                cursor: 'col-resize',
-                                userSelect: 'none',
-                                background: 'blue'
-                            }}
+                            className="column-resizer"
                         />
                     </th>
                 ))}

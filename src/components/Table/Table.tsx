@@ -1,9 +1,10 @@
 import { useState } from 'react';
 
+import { useUsers } from '@/context/UsersProvider';
+
 import { useResizableColumns } from './hooks/useResizableColumns';
 import { useTableData } from './hooks/useTableData';
 
-import { users } from '@/mock/mockUsers';
 import { User } from '@/types/user/user.types';
 
 import { columns } from './table.config';
@@ -12,9 +13,11 @@ import { TableHead } from './components/TableHead/TableHead';
 import { TableRow } from './components/TableRow/TableRow';
 import { UserModal } from '../UserModal/UserModal';
 
-const PAGE_SIZE = 15;
+const PAGE_SIZE = 8;
 
 export const Table = () => {
+    const { users, loading, error } = useUsers();
+
     const {
         data,
         filters,
@@ -38,21 +41,32 @@ export const Table = () => {
         currentPage * PAGE_SIZE
     );
 
+    if (loading) return <div>Загрузка...</div>;
+    if (error) return <div>{error}</div>;
+
     return (
-        <div
-            style={{
-                width: '100%',
-                maxWidth: '1400px',
-                margin: '0 auto'
-            }}
-        >
-            <table
-                style={{
-                    width: '100%',
-                    tableLayout: 'fixed',
-                    borderCollapse: 'collapse'
-                }}
-            >
+        <div className="table-wrapper">
+            <div className="pagination">
+                <button
+                    disabled={currentPage === 1}
+                    onClick={() => setCurrentPage(prev => prev - 1)}
+                >
+                    Назад
+                </button>
+
+                <span>
+                    Страница {currentPage} из {totalPages}
+                </span>
+
+                <button
+                    disabled={currentPage === totalPages}
+                    onClick={() => setCurrentPage(prev => prev + 1)}
+                >
+                    Вперёд
+                </button>
+            </div>
+
+            <table className="table">
                 <colgroup>
                     {columns.map((_, index) => (
                         <col
@@ -82,26 +96,6 @@ export const Table = () => {
                     ))}
                 </tbody>
             </table>
-
-            <div style={{ marginTop: 16, display: 'flex', gap: 8 }}>
-                <button
-                    disabled={currentPage === 1}
-                    onClick={() => setCurrentPage(prev => prev - 1)}
-                >
-                    Назад
-                </button>
-
-                <span>
-                    Страница {currentPage} из {totalPages}
-                </span>
-
-                <button
-                    disabled={currentPage === totalPages}
-                    onClick={() => setCurrentPage(prev => prev + 1)}
-                >
-                    Вперёд
-                </button>
-            </div>
 
             {selectedUser && (
                 <UserModal

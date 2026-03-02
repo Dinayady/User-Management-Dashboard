@@ -1,11 +1,11 @@
-import { Users } from './screens/Users/Users';
+import { UsersProvider } from './context/UsersProvider';
 
-import './App.css';
+import { Users } from './screens/Users/Users';
 
 export function App() {
   return (
-    <div className="App">
+    <UsersProvider>
       <Users />
-    </div>
+    </UsersProvider>
   );
 };

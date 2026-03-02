@@ -1,5 +1,4 @@
-import { CSSProperties, FC } from "react";
-
+import { FC } from "react";
 import { User } from "@/types/user/user.types";
 
 type UserModalProps = {
@@ -12,55 +11,58 @@ export const UserModal: FC<UserModalProps> = ({
     onClose
 }) => {
     return (
-        <div style={overlayStyle}>
-            <div style={modalStyle}>
-                <button onClick={onClose}>✕</button>
+        <div className="modal-overlay" onClick={onClose}>
+            <div
+                className="modal"
+                onClick={(e) => e.stopPropagation()}
+            >
+                <button
+                    className="modal-close"
+                    onClick={onClose}
+                >
+                    ✕
+                </button>
 
-                <h2>Информация о пользователе</h2>
+                <div className="modal-header">
+                    <img
+                        src={user.image}
+                        alt={`${user.firstName} avatar`}
+                        className="modal-avatar"
+                    />
 
-                <img
-                    src={user.image}
-                    alt="avatar"
-                    style={{ width: 120, borderRadius: '50%' }}
-                />
+                    <div>
+                        <h2 className="modal-title">
+                            {user.firstName} {user.lastName}
+                        </h2>
+                        <p className="modal-subtitle">
+                            {user.email}
+                        </p>
+                    </div>
+                </div>
 
-                <p><strong>ФИО:</strong> {user.lastName} {user.firstName} {user.maidenName}</p>
-                <p><strong>Возраст:</strong> {user.age}</p>
-                <p><strong>Рост:</strong> {user.height} см</p>
-                <p><strong>Вес:</strong> {user.weight} кг</p>
+                <div className="modal-section">
+                    <h3>Profile</h3>
+                    <div className="modal-grid">
+                        <div><span>Age</span><strong>{user.age}</strong></div>
+                        <div><span>Height</span><strong>{user.height} cm</strong></div>
+                        <div><span>Weight</span><strong>{user.weight} kg</strong></div>
+                        <div><span>Phone</span><strong>{user.phone}</strong></div>
+                    </div>
+                </div>
 
-                <h3>Адрес</h3>
-                <p>{user.address.country}</p>
-                <p>{user.address.city}</p>
-                <p>{user.address.state}</p>
-                <p>{user.address.address}</p>
-                <p>{user.address.postalCode}</p>
-
-                <h3>Контакты</h3>
-                <p><strong>Телефон:</strong> {user.phone}</p>
-                <p><strong>Email:</strong> {user.email}</p>
+                <div className="modal-section">
+                    <h3>Address</h3>
+                    <div className="modal-grid">
+                        <div><span>Country</span><strong>{user.address.country}</strong></div>
+                        <div><span>City</span><strong>{user.address.city}</strong></div>
+                        <div><span>State</span><strong>{user.address.state}</strong></div>
+                        <div><span>Postal Code</span><strong>{user.address.postalCode}</strong></div>
+                    </div>
+                    <div className="modal-address">
+                        {user.address.address}
+                    </div>
+                </div>
             </div>
         </div>
-    )
-};
-
-const overlayStyle: CSSProperties = {
-    position: 'fixed',
-    top: 0,
-    left: 0,
-    width: '100vw',
-    height: '100vh',
-    background: 'rgba(0,0,0,0.5)',
-    display: 'flex',
-    justifyContent: 'center',
-    alignItems: 'center'
-};
-
-const modalStyle: CSSProperties = {
-    background: '#fff',
-    padding: 24,
-    borderRadius: 8,
-    width: 400,
-    maxHeight: '80vh',
-    overflowY: 'auto'
+    );
 };

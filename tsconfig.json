@@ -23,18 +23,27 @@
             "@/*": [
                 "*"
             ],
-            "@utils/*": [
-                "utils/*"
+            "@api/*": [
+                "api/*"
             ],
-            "@types/*": [
-                "types/*"
+            "@components/*": [
+                "components/*"
+            ],
+            "@config/*": [
+                "config/*"
+            ],
+            "@context/*": [
+                "context/*"
             ],
             "@screens/*": [
                 "screens/*"
             ],
-            "@components/*": [
-                "components/*"
-            ]
+            "@types/*": [
+                "types/*"
+            ],
+            "@utils/*": [
+                "utils/*"
+            ],
         }
     },
     "include": [
