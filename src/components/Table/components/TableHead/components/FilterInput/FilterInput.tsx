@@ -1,4 +1,4 @@
-import { ChangeEvent, FC } from "react";
+import { ChangeEvent, CSSProperties, FC } from "react";
 
 import { FilterType } from "@/types/filter/filter.types";
 
@@ -27,10 +27,18 @@ export const FilterInput: FC<FilterInputProps> = ({
         onChange(val === '' ? '' : Number(val));
     };
 
+    const baseStyle: CSSProperties = {
+        width: '100%',
+        boxSizing: 'border-box',
+        minWidth: 0,              // 🔥 КЛЮЧЕВОЕ
+        marginTop: '4px'
+    };
+
     switch (type) {
         case 'select':
             return (
                 <select
+                    style={baseStyle}
                     value={value || ''}
                     onChange={handleSelectChange}
                 >
@@ -43,6 +51,7 @@ export const FilterInput: FC<FilterInputProps> = ({
         case 'number':
             return (
                 <input
+                    style={baseStyle}
                     type="number"
                     placeholder="Введите число..."
                     value={value || ''}
@@ -56,6 +65,7 @@ export const FilterInput: FC<FilterInputProps> = ({
         case 'text':
             return (
                 <input
+                    style={baseStyle}
                     type="text"
                     placeholder="Поиск..."
                     value={value || ''}

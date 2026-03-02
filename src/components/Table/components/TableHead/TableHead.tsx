@@ -11,6 +11,7 @@ type TableHeadProps = {
     onFilterChange: (key: UserFilterKey, value: string | number) => void;
     sortConfig: SortConfig;
     onSort: (key: UserFilterKey) => void;
+    onResize: (index: number, e: React.MouseEvent) => void;
 };
 
 export const TableHead: FC<TableHeadProps> = ({
@@ -18,7 +19,8 @@ export const TableHead: FC<TableHeadProps> = ({
     filters,
     onFilterChange,
     sortConfig,
-    onSort
+    onSort,
+    onResize
 }) => {
     const getSortIcon = (columnKey: UserFilterKey): string => {
         if (sortConfig.key !== columnKey) {
@@ -38,14 +40,21 @@ export const TableHead: FC<TableHeadProps> = ({
     return (
         <thead>
             <tr>
-                {columns.map((col) => (
-                    <th key={col.key}>
+                {columns.map((col, index) => (
+                    <th
+                        key={col.key}
+                        style={{
+                            position: 'relative',
+                            overflow: 'hidden',
+                            paddingRight: '8px'
+                        }}
+                    >
                         <div
                             style={{
                                 cursor: col.sortable ? 'pointer' : 'default',
                                 display: 'flex',
                                 alignItems: 'center',
-                                gap: '4px'
+                                gap: '4px',
                             }}
                             onClick={() =>
                                 col.sortable && onSort(col.key)
@@ -69,6 +78,20 @@ export const TableHead: FC<TableHeadProps> = ({
                                 }
                             />
                         )}
+
+                        <div
+                            onMouseDown={(e) => onResize(index, e)}
+                            style={{
+                                position: 'absolute',
+                                right: 0,
+                                top: 0,
+                                height: '100%',
+                                width: '6px',
+                                cursor: 'col-resize',
+                                userSelect: 'none',
+                                background: 'blue'
+                            }}
+                        />
                     </th>
                 ))}
             </tr>
