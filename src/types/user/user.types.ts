@@ -10,6 +10,7 @@ export type User = {
     phone: string;
     email: string;
     image: string;
+    height: number;
     weight: number;
     address: Address;
 };

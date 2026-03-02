@@ -1,4 +1,4 @@
-import { Users } from './screens/Users';
+import { Users } from './screens/Users/Users';
 
 import './App.css';
 
