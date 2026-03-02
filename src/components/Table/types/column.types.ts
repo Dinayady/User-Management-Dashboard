@@ -1,5 +1,5 @@
-import { FilterType, UserFilterKey } from "../../../types/filter/filter.types";
-import { User } from "../../../types/user/user.types";
+import { FilterType, UserFilterKey } from "@/types/filter/filter.types";
+import { User } from "@/types/user/user.types";
 
 export type ColumnType =
     | 'text'

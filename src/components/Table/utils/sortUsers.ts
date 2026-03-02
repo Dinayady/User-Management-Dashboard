@@ -1,5 +1,5 @@
-import { SortConfig } from "../../../types/filter/filter.types";
-import { User } from "../../../types/user/user.types";
+import { SortConfig } from "@/types/filter/filter.types";
+import { User } from "@/types/user/user.types";
 
 export const sortUsers = (
     users: User[],

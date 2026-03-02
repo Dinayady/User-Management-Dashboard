@@ -1,7 +1,7 @@
-import { User } from "../../../types/user/user.types";
-import { UserFilters, UserFilterKey } from "../../../types/filter/filter.types";
+import { User } from "@/types/user/user.types";
+import { UserFilters, UserFilterKey } from "@/types/filter/filter.types";
 
-import { normalizePhone } from "../../../utils/normalize/normalizePhone";
+import { normalizePhone } from "@/utils/normalize/normalizePhone";
 
 export const filterUsers = (
     users: User[],

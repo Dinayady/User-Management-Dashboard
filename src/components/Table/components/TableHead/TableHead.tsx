@@ -1,7 +1,7 @@
 import { FC } from 'react';
 
 import { Column } from '../../types/column.types';
-import { SortConfig, UserFilterKey, UserFilters } from '../../../../types/filter/filter.types';
+import { SortConfig, UserFilterKey, UserFilters } from '@/types/filter/filter.types';
 
 import { FilterInput } from './components/FilterInput/FilterInput'
 

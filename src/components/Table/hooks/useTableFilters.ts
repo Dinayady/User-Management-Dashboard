@@ -1,6 +1,6 @@
 import { useState } from "react";
 
-import { UserFilters, UserFilterKey } from "../../../types/filter/filter.types";
+import { UserFilters, UserFilterKey } from "@/types/filter/filter.types";
 
 export const useTableFilters = () => {
     const [filters, setFilters] = useState<UserFilters>({});

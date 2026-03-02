@@ -1,6 +1,6 @@
 import { useMemo } from "react";
 
-import { User } from "../../../types/user/user.types";
+import { User } from "@/types/user/user.types";
 
 import { sortUsers } from "../utils/sortUsers";
 import { filterUsers } from "../utils/filterUsers";

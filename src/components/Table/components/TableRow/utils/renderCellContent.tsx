@@ -1,4 +1,4 @@
-import { User } from "../../../../../types/user/user.types";
+import { User } from "@/types/user/user.types";
 import { Column } from "../../../types/column.types";
 
 import { GenderIcon } from "../common/icons/GenderIcon";

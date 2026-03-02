@@ -3,7 +3,7 @@ import { useState } from "react";
 import {
     SortConfig,
     UserFilterKey
-} from "../../../types/filter/filter.types";
+} from "@/types/filter/filter.types";
 
 export const useTableSort = () => {
     const [sortConfig, setSortConfig] = useState<SortConfig>({

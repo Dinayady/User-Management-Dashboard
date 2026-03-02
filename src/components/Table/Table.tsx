@@ -1,9 +1,10 @@
+
 import { useTableData } from './hooks/useTableData';
 
-import { columns } from './table.config';
+import { users } from '@/mock/mockUsers';
+import { User } from '@/types/user/user.types';
 
-import { users } from '../../mock/mockUsers';
-import { User } from '../../types/user/user.types';
+import { columns } from './table.config';
 
 import { TableHead } from './components/TableHead/TableHead';
 import { TableRow } from './components/TableRow/TableRow';

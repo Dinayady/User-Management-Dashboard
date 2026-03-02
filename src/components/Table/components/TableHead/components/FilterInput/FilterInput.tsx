@@ -1,6 +1,6 @@
 import { ChangeEvent, FC } from "react";
 
-import { FilterType } from "../../../../../../types/filter/filter.types";
+import { FilterType } from "@/types/filter/filter.types";
 
 type FilterInputProps = {
     type?: FilterType;

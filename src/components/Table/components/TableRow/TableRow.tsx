@@ -1,6 +1,6 @@
 import { FC } from "react";
 
-import { User } from "../../../../types/user/user.types";
+import { User } from "@/types/user/user.types";
 import { Column } from "../../types/column.types";
 
 import { renderCellContent } from "./utils/renderCellContent";

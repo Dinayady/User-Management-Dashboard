@@ -1,5 +1,5 @@
 import { FC } from "react";
-import { GenderTypes } from "../../../../../../types/user/user.types";
+import { GenderTypes } from "@/types/user/user.types";
 
 type GenderIconProps = {
     gender: GenderTypes;
