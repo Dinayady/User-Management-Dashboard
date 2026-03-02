@@ -1,0 +1,13 @@
+{
+  "files": {
+    "main.css": "/User-Management-Dashboard/static/css/main.bef1e66c.css",
+    "main.js": "/User-Management-Dashboard/static/js/main.799ff46f.js",
+    "index.html": "/User-Management-Dashboard/index.html",
+    "main.bef1e66c.css.map": "/User-Management-Dashboard/static/css/main.bef1e66c.css.map",
+    "main.799ff46f.js.map": "/User-Management-Dashboard/static/js/main.799ff46f.js.map"
+  },
+  "entrypoints": [
+    "static/css/main.bef1e66c.css",
+    "static/js/main.799ff46f.js"
+  ]
+}
